@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year Surprise</title>
+</head>
+<body style="margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;background:#f7f0e3;font-family:sans-serif;color:#3a322c;">
+  <h2>Loading your New Year surprise... ✨</h2>
+  <p id="prog">0%</p>
+  <script>
+    (async () => {
+      const total = 7;
+      const parts = [];
+      for (let i = 1; i <= total; i++) {
+        const res = await fetch('part' + i + '.txt');
+        parts.push(await res.text());
+        document.getElementById('prog').textContent = Math.round((i / total) * 100) + '%';
+      }
+      document.open();
+      document.write(parts.join(''));
+      document.close();
+    })();
+  </script>
+</body>
+</html>
